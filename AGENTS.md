@@ -329,9 +329,11 @@ windows.
   `automated-only.sh --commit` on every commit the pull request adds over
   `main` (`scripts/automated-pr.sh`), and skips the pull request for a person
   if any fails, naming the commit in the log and job summary.
-  Anything else that needs a person (a check that can't run because GitHub
-  doesn't list or serve the commits or gives no verdict on one, a merge or
-  approval GitHub refuses, or a run that fails) goes in the issue "The merge
+  Anything else that needs a person (a pull request whose newest validation
+  run for its head failed, timed out or was cancelled, with none passing or
+  still going; a check that can't run because GitHub doesn't list or serve
+  the commits or gives no verdict on one; a merge or approval GitHub refuses;
+  or a run that fails) goes in the issue "The merge
   sweep needs attention", which the run's last step opens or adds to
   (`scripts/automated-pr-issue.sh`) and which closes itself once every pull
   request it names has merged, been closed or gone through a run cleanly.
