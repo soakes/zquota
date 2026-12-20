@@ -337,6 +337,17 @@ windows.
   sweep needs attention", which the run's last step opens or adds to
   (`scripts/automated-pr-issue.sh`) and which closes itself once every pull
   request it names has merged, been closed or gone through a run cleanly.
+- The sweep's weekly run (Sundays at 02:00 UTC) and manual dispatches also
+  bring Dependabot pull requests that have fallen behind `main` up to date,
+  after the merges are done. `scripts/refresh-stale.sh` finds them and
+  `scripts/refresh-from-main.sh` merges `main` into each through GitHub's merge
+  API with `AUTOMATION_AUTOMERGE_TOKEN`, so Build and Validate runs on it again
+  and the sweep that follows can merge it. Dependabot rebases by itself only
+  when an update conflicts, so a pull request that failed against an older
+  `main` would otherwise stay red. GitHub signs the merge as netspeedybot's,
+  which the per-commit check accepts, and `[dependabot skip]` in its message
+  keeps Dependabot managing the branch. Both scripts are byte-identical to
+  cctx's and access's copies.
 - Never broaden auto-approval to general contributor pull requests.
 - Release and publish tags must point to commits already contained in `main`;
   keep that verification in place.
