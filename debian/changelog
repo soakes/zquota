@@ -1,3 +1,221 @@
+zquota (0.1.5-1) stable; urgency=medium
+
+  * Commit and tag as netspeedybot instead of github-actions[bot] (#51).
+  * Bump astro from 7.4.4 to 7.4.5 in /website.
+  * Bump astro from 7.4.5 to 7.4.7 in /website.
+  * Bump vite from 8.3.5 to 8.3.6 in /website.
+  * Bump i18next from 26.7.1 to 26.7.2 in /website.
+  * Bump @babel/helper-string-parser from 7.29.11 to 7.29.13 in /website.
+  * Bump @astrojs/mdx from 8.1.2 to 8.1.3 in /website.
+  * Bump @babel/parser from 7.29.12 to 7.29.13 in /website.
+  * Bump cookie from 2.0.1 to 2.0.2 in /website.
+  * Bump @astrojs/markdown-remark from 7.3.5 to 7.3.6 in /website.
+  * Bump undici from 8.12.3 to 8.12.4 in /website.
+  * Bump @astrojs/starlight from 0.42.8 to 0.42.9 in /website.
+  * Bump vfile-location from 5.0.3 to 5.0.4 in /website.
+  * Bump @astrojs/markdown-satteri from 0.4.6 to 0.4.7 in /website.
+  * Bump mdast-util-gfm-task-list-item from 2.0.0 to 2.0.1 in /website.
+  * Bump mdast-util-to-markdown from 2.2.2 to 2.2.3 in /website.
+  * Bump tinyps from 0.5.1 to 0.5.2 in /website.
+  * Bump vfile-message from 4.0.3 to 4.0.4 in /website.
+  * Bump mdast-util-gfm-autolink-literal from 2.0.1 to 2.1.0 in /website.
+  * Bump hast-util-raw from 9.1.0 to 9.2.0 in /website.
+  * Bump @astrojs/starlight from 0.42.9 to 0.42.10 in /website.
+  * Bump @ctrl/tinycolor from 4.2.2 to 4.3.0 in /website.
+  * Bump ansi-regex from 6.5.0 to 6.6.0 in /website.
+  * Bump postcss-selector-parser from 7.1.7 to 7.2.0 in /website.
+  * Bump ws from 8.22.1 to 8.22.2 in /website.
+  * Bump lilconfig from 3.1.4 to 3.1.5 in /website.
+  * Bump @rolldown/pluginutils from 1.0.1 to 1.1.0 in /website.
+  * Bump astro from 7.4.7 to 7.4.8 in /website.
+  * Bump vite from 8.3.6 to 8.3.8 in /website.
+  * Bump rolldown from 1.2.16 to 1.2.19 in /website.
+  * Bump ci-info from 4.4.0 to 4.5.0 in /website.
+  * Bump @astrojs/compiler-rs from 0.5.2 to 0.5.3 in /website.
+  * Bump @clack/prompts from 1.8.1 to 1.9.0 in /website.
+  * Bump hast-util-from-html from 2.0.3 to 2.1.0 in /website.
+  * Bump @babel/helper-string-parser from 7.29.13 to 7.29.14 in /website.
+  * Bump @babel/parser from 7.29.13 to 7.29.14 in /website.
+  * Bump @astrojs/markdown-remark from 7.3.6 to 7.3.8 in /website.
+  * Bump rolldown from 1.2.18 to 1.2.19 in /website.
+  * Bump postcss-selector-parser from 7.2.0 to 7.2.1 in /website.
+  * Bump astro from 7.4.8 to 7.4.11 in /website.
+  * Bump @babel/types from 7.29.11 to 7.29.14 in /website.
+  * Bump neotraverse from 1.0.1 to 1.0.2 in /website.
+  * Bump ws from 8.22.2 to 8.23.0 in /website.
+  * Bump puppeteer from 25.16.0 to 25.17.0 in /website.
+  * Bump @astrojs/mdx from 8.1.3 to 8.1.6 in /website.
+  * Bump @astrojs/starlight from 0.42.10 to 0.42.11 in /website.
+  * Bump vite from 8.3.7 to 8.3.8 in /website.
+  * Bump @astrojs/sitemap from 3.7.4 to 3.7.5 in /website.
+  * Bump @rolldown/pluginutils from 1.1.0 to 1.1.1 in /website.
+  * Bump astro from 7.4.11 to 7.4.12 in /website.
+  * Bump @astrojs/starlight from 0.42.11 to 0.43.1 in /website.
+  * Bump mdast-util-to-hast from 13.2.1 to 13.2.2 in /website.
+  * Bump postcss from 8.5.32 to 8.5.33 in /website.
+  * Bump @astrojs/markdown-remark from 7.3.8 to 7.3.9 in /website.
+  * Bump release-drafter/release-drafter from 7.10.0 to 7.11.0.
+  * Bump @types/node from 24.19.2 to 26.6.6 in /website.
+  * Bump @ctrl/tinycolor from 4.3.0 to 4.3.1 in /website.
+  * Bump i18next from 27.1.1 to 27.2.1 in /website.
+  * Bump typed-query-selector from 2.12.3 to 2.12.4 in /website.
+  * Bump @astrojs/mdx from 8.1.5 to 8.1.6 in /website.
+  * Bump i18next from 27.1.2 to 27.2.2 in /website.
+  * Bump @tybys/wasm-util from 0.10.4 to 0.10.5 in /website.
+  * Bump es-module-lexer from 3.0.4 to 3.0.5 in /website.
+  * Bump parse5 from 8.1.0 to 8.1.1 in /website.
+  * Bump @expressive-code/plugin-text-markers from 0.44.3 to 0.44.4 in
+    /website.
+  * Bump @astrojs/runtime from 0.1.1 to 0.1.2 in /website.
+  * Bump i18next from 27.1.3 to 27.2.4 in /website.
+  * Bump puppeteer from 25.17.0 to 25.18.1 in /website.
+  * Bump source-map-js from 1.2.2 to 1.2.4 in /website.
+  * Bump hast-util-to-html from 9.0.6 to 9.0.7 in /website.
+  * Bump @astrojs/markdown-remark from 7.3.9 to 7.3.10 in /website.
+  * Bump vitefu from 1.1.3 to 1.1.4 in /website.
+  * Bump @expressive-code/plugin-frames from 0.44.3 to 0.44.4 in /website.
+  * Bump @expressive-code/plugin-shiki from 0.44.3 to 0.44.4 in /website.
+  * Bump expressive-code from 0.44.3 to 0.44.4 in /website.
+  * Bump hast-util-raw from 9.2.0 to 9.2.1 in /website.
+  * Bump rehype-expressive-code from 0.44.3 to 0.44.4 in /website.
+  * Bump astro from 7.4.12 to 7.4.13 in /website.
+  * Bump @expressive-code/core from 0.44.3 to 0.44.4 in /website.
+  * Bump astro-expressive-code from 0.44.3 to 0.44.4 in /website.
+  * Bump @astrojs/sitemap from 3.7.5 to 3.7.6 in /website.
+  * Bump @babel/parser from 7.29.14 to 7.29.15 in /website.
+  * Bump mdast-util-directive from 3.2.0 to 3.2.1 in /website.
+  * Bump mdast-util-find-and-replace from 3.0.4 to 3.0.5 in /website.
+  * Bump @babel/helper-string-parser from 7.29.14 to 7.29.15 in /website.
+  * Bump hast-util-to-text from 4.0.3 to 4.0.5 in /website.
+  * Bump @ctrl/tinycolor from 4.3.1 to 4.3.2 in /website.
+  * Bump hast-util-select from 6.0.4 to 6.0.5 in /website.
+  * Bump mdast-util-gfm-autolink-literal from 2.1.0 to 2.1.2 in /website.
+  * Bump stringify-entities from 4.0.4 to 4.0.5 in /website.
+  * Bump mdast-util-mdx-jsx from 3.2.1 to 3.2.2 in /website.
+  * Bump mdast-util-to-markdown from 2.2.3 to 2.2.4 in /website.
+  * Bump undici from 8.12.4 to 8.13.1 in /website.
+  * Bump @babel/types from 7.29.14 to 7.29.15 in /website.
+  * Bump i18next from 27.2.2 to 27.2.7 in /website.
+  * Bump i18next from 27.2.3 to 27.2.9 in /website.
+  * Bump i18next from 27.2.4 to 27.2.9 in /website.
+  * Bump devalue from 6.0.3 to 6.0.4 in /website.
+  * Bump @astrojs/starlight from 0.43.1 to 0.43.2 in /website.
+  * Bump i18next from 27.2.6 to 27.2.10 in /website.
+  * Bump tinyexec from 1.3.1 to 1.4.0 in /website.
+  * Bump puppeteer from 25.18.1 to 25.19.0 in /website.
+  * Bump @types/estree from 1.0.10 to 1.0.11 in /website.
+  * Bump vite from 8.3.8 to 8.4.0 in /website.
+  * Bump @types/node from 26.6.6 to 26.6.11 in /website.
+  * Bump i18next from 27.2.9 to 27.2.10 in /website.
+  * Bump mdast-util-to-markdown from 2.2.4 to 2.2.5 in /website.
+  * Bump undici from 8.13.1 to 8.14.0 in /website.
+  * Bump postcss from 8.5.33 to 8.5.34 in /website.
+  * Bump ws from 8.23.0 to 8.23.1 in /website.
+  * Bump modern-tar from 0.8.6 to 0.8.7 in /website.
+  * Bump sharp from 0.35.5 to 0.35.6 in /website.
+  * Bump lru-cache from 11.5.3 to 11.5.4 in /website.
+  * Publish the formula to netspeedy/tap (#165).
+  * Drop the wrong comparison from the formula comment (#166).
+  * Hide the docs version menu until there's a release (#167).
+  * Rewrite the README in plainer words (#168).
+  * Keep owner and release steps out of the README (#169).
+  * Move release and publishing notes into AGENTS.md (#170).
+  * Reword the brew trust note on the docs site (#171).
+  * Bump package-manager-detector from 1.9.0 to 1.10.0 in /website.
+  * Bump source-map-js from 1.2.4 to 1.3.0 in /website.
+  * Bump @babel/helper-string-parser from 7.29.15 to 7.29.17 in /website.
+  * Bump astro from 7.4.13 to 7.4.14 in /website.
+  * Bump @babel/helper-validator-identifier from 7.29.7 to 7.29.17 in /website.
+  * Bump sisteransi from 2.0.0 to 2.0.1 in /website.
+  * Bump remark-smartypants from 3.0.3 to 3.1.0 in /website.
+  * Bump puppeteer from 25.19.0 to 26.0.0 in /website.
+  * Bump @babel/parser from 7.29.15 to 7.29.17 in /website.
+  * Bump @astrojs/internal-helpers from 0.13.2 to 0.13.3 in /website.
+  * Bump @astrojs/vite-plugin-astro from 0.1.3 to 0.1.4 in /website.
+  * Bump @babel/types from 7.29.15 to 7.29.17 in /website.
+  * Bump vite from 8.4.0 to 8.4.1 in /website.
+  * Bump @astrojs/sitemap from 3.7.6 to 3.7.7 in /website.
+  * Bump @astrojs/runtime from 0.1.2 to 0.1.3 in /website.
+  * Run the Release Drafter autolabeler on pull_request (#187).
+  * Bump i18next from 27.2.10 to 27.2.11 in /website.
+  * Bump undici from 8.14.0 to 8.14.1 in /website.
+  * Bump mdast-util-to-markdown from 2.2.5 to 2.2.6 in /website.
+  * Stop re-running Release Drafter on label changes (#191).
+  * Feed grep a here-string in the auto-merge workflow.
+  * Bump hast-util-raw from 9.2.1 to 9.2.2 in /website.
+  * Bump hast-util-to-parse5 from 8.0.1 to 8.0.2 in /website.
+  * Bump hast-util-to-estree from 3.1.3 to 3.1.4 in /website.
+  * Bump fast-wrap-ansi from 0.2.2 to 0.2.4 in /website.
+  * Bump tinyexec from 1.4.0 to 1.5.1 in /website.
+  * Bump tinyexec from 1.5.0 to 1.5.1 in /website.
+  * Bump @fontsource-variable/inter from 5.3.0 to 5.3.1 in /website.
+  * Bump @fontsource-variable/jetbrains-mono from 5.3.0 to 5.3.1 in /website.
+  * Bump yargs from 18.2.0 to 18.2.1 in /website.
+  * Bump @napi-rs/wasm-runtime from 1.2.7 to 1.3.0 in /website.
+  * Bump shiki from 4.6.0 to 4.6.1 in /website.
+  * Bump ws from 8.23.1 to 8.23.2 in /website.
+  * Bump @babel/types from 7.29.17 to 7.29.18 in /website.
+  * Bump vite from 8.4.1 to 8.4.2 in /website.
+  * Bump @astrojs/markdown-remark from 7.3.10 to 7.4.0 in /website.
+  * Bump puppeteer from 26.0.0 to 26.1.0 in /website.
+  * Bump @types/node from 26.6.11 to 26.6.12 in /website.
+  * Bump astro from 7.4.14 to 7.5.0 in /website.
+  * Bump lru-cache from 11.5.4 to 11.6.0 in /website.
+  * Bump @astrojs/mdx from 8.1.6 to 8.2.0 in /website.
+  * Bump unifont from 1.0.3 to 1.1.0 in /website.
+  * Bump @babel/parser from 7.29.17 to 7.29.19 in /website.
+  * Bump @rolldown/pluginutils from 1.1.1 to 1.1.2 in /website.
+  * Bump @astrojs/runtime from 0.1.3 to 0.1.4 in /website.
+  * Judge a refused merge by the pull request's state (#217).
+  * Retry transient GitHub errors when listing merge candidates (#218).
+  * Bump @astrojs/starlight from 0.43.2 to 0.43.3 in /website.
+  * Bump @rolldown/binding-linux-x64-gnu from 1.3.4 to 1.4.0 in /website.
+  * Bump @astrojs/sitemap from 3.7.7 to 3.7.8 in /website.
+  * Bump @rolldown/binding-linux-s390x-gnu from 1.3.4 to 1.4.0 in /website.
+  * Bump @rolldown/binding-linux-arm64-gnu from 1.3.4 to 1.4.0 in /website.
+  * Bump i18next from 27.2.11 to 27.2.12 in /website.
+  * Bump @rolldown/binding-linux-x64-musl from 1.3.4 to 1.4.0 in /website.
+  * Bump @rolldown/binding-wasm32-wasi from 1.3.4 to 1.4.0 in /website.
+  * Bump @rolldown/binding-linux-arm-gnueabihf from 1.3.4 to 1.4.0 in /website.
+  * Bump @rolldown/binding-darwin-x64 from 1.3.4 to 1.4.0 in /website.
+  * Bump @rolldown/binding-win32-arm64-msvc from 1.3.4 to 1.4.0 in /website.
+  * Bump @oxc-project/types from 0.160.0 to 0.161.0 in /website.
+  * Bump acorn from 8.19.0 to 8.19.2 in /website.
+  * Bump @rolldown/binding-freebsd-x64 from 1.3.4 to 1.4.0 in /website.
+  * Bump @rolldown/binding-darwin-arm64 from 1.3.4 to 1.4.0 in /website.
+  * Bump @rolldown/binding-linux-arm64-musl from 1.3.4 to 1.4.0 in /website.
+  * Bump @rolldown/binding-win32-x64-msvc from 1.3.4 to 1.4.0 in /website.
+  * Bump @rolldown/binding-linux-ppc64-gnu from 1.3.4 to 1.4.0 in /website.
+  * Bump astro from 7.5.0 to 7.5.1 in /website.
+  * Bump postcss from 8.5.34 to 8.5.35 in /website.
+  * Bump @babel/parser from 7.29.18 to 7.29.20 in /website.
+  * Bump @fontsource-variable/inter from 5.3.1 to 5.3.2 in /website.
+  * Move the release token and a new APT signing key into Environments (#241).
+  * Count a commit as a bot's only when GitHub signed it (#243).
+  * Check every commit on a bot's branch before the sweep merges it (#244).
+  * Drop the merge sweep's auto-merge fallback (#245).
+  * Open an issue when the merge sweep can't check a bot's commits (#246).
+  * Bump es-module-lexer from 3.0.5 to 3.0.6 in /website.
+  * Bump vite from 8.4.2 to 8.4.4 in /website.
+  * Raise the merge sweep's issue for anything that needs a person (#249).
+  * Report bot pull requests whose validation failed (#250).
+  * Start the merge sweep after a failed validation run too (#251).
+  * Merge main into Dependabot pull requests that fall behind it (#252).
+  * Give svgo the patched css-what in /website (#253).
+  * Group the website's updates (#254).
+  * Bump the babel group in /website with 4 updates.
+  * Bump release-drafter/release-drafter from 7.11.0 to 8.0.0.
+  * Bump the website group in /website with 10 updates.
+  * Use release-drafter v8's change variables (#258).
+  * Draft release notes on pull requests that change Release Drafter (#259).
+  * Bump @babel/parser from 7.29.20 to 7.29.21 in /website in the babel group.
+  * Bump the website group in /website with 4 updates.
+  * Release and merge with the soakes-automation App (#2).
+  * Point the README, docs site and banner at soakes (#3).
+  * Publish zquota from soakes/zquota and soakes.github.io (#4).
+
+ -- Simon Oakes <813389+soakes@users.noreply.github.com>  Tue, 22 Dec 2026 20:05:56 +0000
+
 zquota (0.1.4-1) stable; urgency=medium
 
   * Promote to stable automatically only for automated updates (#29).

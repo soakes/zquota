@@ -25,7 +25,7 @@ DEFAULT_TIMEZONE = "Europe/London"
 REQUEST_TIMEOUT_SECONDS = 20
 # The status a shell reports for a command stopped by a closed pipe: 128 plus SIGPIPE's 13.
 EXIT_BROKEN_PIPE = 141
-VERSION = "0.1.4"
+VERSION = "0.1.5"
 
 JsonDict = dict[str, Any]
 
