@@ -107,6 +107,7 @@ append_wrapped_bullet() {
   ' <<<"${text}" >> "${output_path}"
 }
 
+dependency_updates=0
 notes_file="$(mktemp)"
 tmpfile="$(mktemp)"
 trap 'rm -f "${notes_file}" "${tmpfile}"' EXIT
@@ -125,10 +126,28 @@ while IFS= read -r -d $'\036' subject; do
     continue
   fi
 
+  # Only changes a user would notice get a line; dependency bumps are counted instead.
+  if [[ "${subject}" =~ ${conventional_regex} ]]; then
+    case "${BASH_REMATCH[1]}" in
+      feat | fix | build) ;;
+      deps)
+        dependency_updates=$((dependency_updates + 1))
+        continue
+        ;;
+      *) [ -n "${BASH_REMATCH[3]}" ] || continue ;;
+    esac
+  fi
+
   cleaned="$(clean_subject "${subject}")"
   [ -n "${cleaned}" ] || continue
   append_wrapped_bullet "${cleaned}" "${notes_file}"
 done < <(git log --reverse --format='%s%x1e' "${log_range}")
+
+if [ "${dependency_updates}" -eq 1 ]; then
+  append_wrapped_bullet "Updated a dependency." "${notes_file}"
+elif [ "${dependency_updates}" -gt 1 ]; then
+  append_wrapped_bullet "Updated dependencies (${dependency_updates} updates)." "${notes_file}"
+fi
 
 if [ ! -s "${notes_file}" ]; then
   append_wrapped_bullet "Release ${release_tag}." "${notes_file}"
