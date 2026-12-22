@@ -6,9 +6,9 @@ import { codeTheme } from "./src/lib/code-theme.mjs";
 import rehypeArchiveLinks from "./src/lib/rehype-archive-links.mjs";
 import rehypeCodeWords from "./src/lib/rehype-code-words.mjs";
 
-const site = "https://netspeedy.github.io";
+const site = "https://soakes.github.io";
 const root = "/zquota";
-const repo = "https://github.com/netspeedy/zquota";
+const repo = "https://github.com/soakes/zquota";
 
 // The latest docs are built at the root. An archived release line is built with SITE_ARCHIVE set
 // to the line, such as v0.1, which puts it at /zquota/v0.1/ (see src/lib/site.ts).
@@ -20,7 +20,7 @@ const base = archive ? `${root}/${archive}` : root;
 
 // The share card is written by scripts/readme/build_readme_hero.py. Bump ?v= whenever it
 // changes so link previews fetch the new one. Archived lines share the root's card.
-const card = `${site}${root}/og-image.png?v=2`;
+const card = `${site}${root}/og-image.png?v=3`;
 const cardAlt =
   "zquota share card: No quota guesswork. Exact reset times. Beside it, the quota dial with its " +
   "reset marker.";

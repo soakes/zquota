@@ -1,6 +1,6 @@
 ---
 // The site footer: what the project is, three columns of links, and a bottom row with the
-// copyright and licence on the left and the licence file and the netspeedy organisation on the
+// copyright and licence on the left and the licence file and the author's GitHub profile on the
 // right. The project's own copy comes from src/lib/site.ts.
 import { github, icons } from "../lib/icons";
 import { footerColumns, links, product } from "../lib/site";
@@ -38,7 +38,7 @@ import Mark from "./Mark.astro";
         <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.scale} />
         Licence
       </a>
-      <a href={links.org} aria-label="netspeedy on GitHub">
+      <a href={links.org} aria-label="soakes on GitHub">
         <svg class="ns-github" viewBox="0 0 16 16" aria-hidden="true"><path d={github} /></svg>
         GitHub
       </a>
