@@ -5,10 +5,10 @@ Maintainer: Simon Oakes <813389+soakes@users.noreply.github.com>
 Build-Depends: debhelper-compat (= 13),
                python3:any (>= 3.12)
 Standards-Version: 4.6.2
-Homepage: https://netspeedy.github.io/zquota/
+Homepage: https://soakes.github.io/zquota/
 Rules-Requires-Root: no
-Vcs-Browser: https://github.com/netspeedy/zquota
-Vcs-Git: https://github.com/netspeedy/zquota.git
+Vcs-Browser: https://github.com/soakes/zquota
+Vcs-Git: https://github.com/soakes/zquota.git
 
 Package: zquota
 Architecture: all

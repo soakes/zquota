@@ -2,7 +2,7 @@
 """zquota - Z.ai quota monitor with human-friendly, JSON, and raw output formats.
 
 Copyright (c) 2026 Simon Oakes
-MIT License - see https://github.com/netspeedy/zquota/blob/main/LICENSE
+MIT License - see https://github.com/soakes/zquota/blob/main/LICENSE
 """
 
 from __future__ import annotations
