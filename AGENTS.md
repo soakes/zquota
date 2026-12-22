@@ -200,9 +200,12 @@ windows.
   runs. Otherwise the candidate waits for a manual run of Promote Release
   Candidate with its tag, which is also how to finish an automated run that
   failed before the stable tag was pushed.
-- The metadata commit goes to `main` through GitHub's `createCommitOnBranch`
-  (`scripts/github-commit.sh`), so GitHub signs it; don't `git push` a commit to
-  `main` from a workflow.
+- The metadata commit to `main` and the formula commit to the tap go through
+  GitHub's `createCommitOnBranch` (`scripts/github-commit.sh`, byte-identical to
+  soakes/drydock's and soakes/ansible-tools' copies), so GitHub signs them.
+  Publish Homebrew Formula takes the script from the workflow's own commit and
+  runs it in its clone of the tap with `GH_REPO` set to it. Don't `git push` a
+  commit to `main` or the tap from a workflow.
 - Pull requests are squash-merged only. Merge commits and rebase merges are
   off in the repository settings, because both keep each commit's own author,
   which would let a commit naming Dependabot reach `main`.
@@ -212,7 +215,7 @@ windows.
   `SOAKES_AUTOMATION_PRIVATE_KEY`, just before it needs one. A commit or tag
   made with `GITHUB_TOKEN` doesn't start the workflows that follow, so metadata
   commits and stable tags fail without it. Publish Homebrew Formula mints one
-  for `soakes/homebrew-tap` alone to push the formula. The steps still call the
+  for `soakes/homebrew-tap` alone to commit the formula. The steps still call the
   token `RELEASE_AUTOMATION_TOKEN`. The `release` Environment holds the key, and
   only `main` and `v*` tags can use it. The App needs Contents and Workflows
   write here and on the tap, and Pull requests write for the merge sweep.
@@ -228,7 +231,7 @@ windows.
   GitHub Pages, and an updated Homebrew formula in the tap, `soakes/homebrew-tap`.
 - Keep APT keyring filenames under the `zquota-archive-keyring.*` pattern.
 - The Homebrew formula is written by `.github/workflows/publish-homebrew-formula.yml`,
-  which fills in the release tarball's URL and SHA256 and pushes it to
+  which fills in the release tarball's URL and SHA256 and commits it to
   `Formula/zquota.rb` in `soakes/homebrew-tap`. Change the formula there; the
   tap's copy is overwritten on each stable release.
 - The site and the signed APT repository share the Pages root, so every deploy
