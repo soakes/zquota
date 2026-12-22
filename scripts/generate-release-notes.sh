@@ -22,11 +22,34 @@ debian_version="${asset_version/-rc./~rc.}"
 {
   printf "## Included Changes\n\n"
 
-  changes="$(git log --reverse --pretty=format:'- %s (%h)' "${range}" || true)"
+  # Only changes a user would notice get a line; dependency bumps are counted instead.
+  conventional_regex='^([[:alnum:]][[:alnum:]-]*)(\([^)]+\))?(!)?:[[:space:]]+(.*)$'
+  changes=''
+  dependency_updates=0
+  while IFS=$'\x1f' read -r -d $'\x1e' subject short_sha; do
+    subject="${subject#$'\n'}"
+    [ -n "${subject}" ] || continue
+    if [[ "${subject}" =~ ${conventional_regex} ]]; then
+      case "${BASH_REMATCH[1]}" in
+        feat | fix | build) ;;
+        deps)
+          dependency_updates=$((dependency_updates + 1))
+          continue
+          ;;
+        *) [ -n "${BASH_REMATCH[3]}" ] || continue ;;
+      esac
+    fi
+    changes+="- ${subject} (${short_sha})"$'\n'
+  done < <(git log --reverse --format='%s%x1f%h%x1e' "${range}")
+  if [ "${dependency_updates}" -eq 1 ]; then
+    changes+="- Updated a dependency."$'\n'
+  elif [ "${dependency_updates}" -gt 1 ]; then
+    changes+="- Updated dependencies (${dependency_updates} updates)."$'\n'
+  fi
   if [ -n "${changes}" ]; then
-    printf "%s\n\n" "${changes}"
+    printf "%s\n" "${changes}"
   else
-    printf "No commit summary was available for this release.\n\n"
+    printf "No user-facing changes in this release.\n\n"
   fi
 
   printf "## Published Artifacts\n\n"
