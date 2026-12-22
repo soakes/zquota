@@ -44,9 +44,9 @@ dev = [
 zquota = "zquota:main"
 
 [project.urls]
-Homepage = "https://netspeedy.github.io/zquota/"
-Issues = "https://github.com/netspeedy/zquota/issues"
-Source = "https://github.com/netspeedy/zquota"
+Homepage = "https://soakes.github.io/zquota/"
+Issues = "https://github.com/soakes/zquota/issues"
+Source = "https://github.com/soakes/zquota"
 
 [tool.setuptools]
 py-modules = ["zquota"]
