@@ -34,16 +34,14 @@ windows.
   `website/src/lib/sections.ts`, matched to the sidebar in
   `website/astro.config.mjs` by label, so adding or renaming a group means
   updating `sections` and `tabs` there.
-- The site's components and styles are shared with the other netspeedy docs
-  sites, so their classes, custom properties and elements use the neutral `ns-`
-  prefix and they don't name zquota. s3ctl's site is the standard, so carry
-  design changes over from there rather than diverging. What's particular to
-  zquota (its name, description, links, footer columns and the home page's
-  directory line) lives in `website/src/lib/site.ts`, and the pages written for
-  it are `HomeTop.astro`, `InstallTabs.astro` and `src/pages/404.astro`,
-  alongside the content, `astro.config.mjs`, `src/lib/sections.ts` and the
-  palette and mark colours in `theme.css`. Keep it that way, so a change to a
-  shared file can be copied between the sites as it is.
+- The site's components and styles use the neutral `ns-` prefix for their
+  classes, custom properties and elements, and don't name zquota. What's
+  particular to zquota (its name, description, links, footer columns and the
+  home page's directory line) lives in `website/src/lib/site.ts`, and the pages
+  written for it are `HomeTop.astro`, `InstallTabs.astro` and
+  `src/pages/404.astro`, alongside the content, `astro.config.mjs`,
+  `src/lib/sections.ts` and the palette and mark colours in `theme.css`. Keep
+  it that way, so the components stay free of anything zquota-specific.
 - The docs are versioned by release line. Only the latest line lives in
   `website/src/content/docs`; never copy pages into per-version folders. When a
   new minor ships, the release workflow rebuilds the outgoing line from git with
@@ -191,14 +189,13 @@ windows.
 - Once the candidate's assets are published, the same run asks
   `scripts/automated-only.sh` whether every release-bearing commit since the
   last stable tag came from Dependabot, Renovate, `github-actions[bot]` or
-  netspeedybot. A commit counts only when GitHub signed it as well as named it:
+  `soakes-automation[bot]`. A commit counts only when GitHub signed it as well as named it:
   the author email is one the script lists, GitHub's commits API reports the
   commit verified, and GitHub's `web-flow` committed it, as on a squash merge.
   Anyone who can push can type a bot's email into a commit, so the email alone
   proves nothing. The script asks GitHub through `gh`, so its step needs
   `GH_TOKEN`, and a commit it gets no answer about counts as a person's. It's
-  byte-identical to the copies in the other netspeedy release repositories;
-  change them together. If every commit counts, it tags the same commit stable
+  byte-identical to the copy in soakes/drydock; change both together. If every commit counts, it tags the same commit stable
   and waits for the stable Release Assets and Publish Signed Debian Repository
   runs. Otherwise the candidate waits for a manual run of Promote Release
   Candidate with its tag, which is also how to finish an automated run that
@@ -209,36 +206,30 @@ windows.
 - Pull requests are squash-merged only. Merge commits and rebase merges are
   off in the repository settings, because both keep each commit's own author,
   which would let a commit naming Dependabot reach `main`.
-- `RELEASE_AUTOMATION_TOKEN` (contents and workflows write) makes the metadata
-  commits and pushes the release tags, because a commit or tag made with
-  `GITHUB_TOKEN` doesn't start the workflows that follow; metadata commits and
-  stable tags fail without it. Publish Homebrew Formula uses it to push to the tap. The
-  `release` Environment holds it, and only `main` and `v*` tags can use it.
+- The metadata commits and the release tags are made with a token from the
+  soakes-automation GitHub App (client ID `Iv23liVA7zbAFiS2iLc2`), which each
+  job mints with `actions/create-github-app-token` from the App's private key,
+  `SOAKES_AUTOMATION_PRIVATE_KEY`, just before it needs one. A commit or tag
+  made with `GITHUB_TOKEN` doesn't start the workflows that follow, so metadata
+  commits and stable tags fail without it. Publish Homebrew Formula mints one
+  for `soakes/homebrew-tap` alone to push the formula. The steps still call the
+  token `RELEASE_AUTOMATION_TOKEN`. The `release` Environment holds the key, and
+  only `main` and `v*` tags can use it. The App needs Contents and Workflows
+  write here and on the tap, and Pull requests write for the merge sweep.
 - The APT signing key is `APT_SIGNING_KEY` in the `apt-repository`
   Environment, which also admits only `main` and `v*` tags. It's
-  `221B6A1CBFEDBA7729642447FAFE8883296F2D29`, which Publish Signed Debian
-  Repository pins by fingerprint and refuses to sign without. Each job that
-  names either Environment first checks for `RELEASE_ENV_PROBE`, which only the
-  Environments hold.
-- Until 31 March 2027 Publish Signed Debian Repository also signs `Release` and
-  `InRelease` with the old key, `DDD921F2DC584A5BD4218FD96946EE31E1313662`, from
-  the `APT_GPG_PRIVATE_KEY` and `APT_GPG_PASSPHRASE` repository secrets,
-  publishes both keys in the keyring and checks that each signature verifies on
-  its own, so machines that only trust the old key keep updating. The repository
-  is only re-signed when that workflow runs, so a change to its signing reaches
-  users with the next stable release or a dispatch with the current stable tag
-  as `release_ref`. After 31 March 2027, merge the `ci/drop-old-apt-key`
-  branch's pull request, dispatch the workflow the same way, and delete the
-  `APT_GPG_PRIVATE_KEY`, `APT_GPG_PASSPHRASE` and `APT_GPG_KEY_ID` repository
-  secrets.
+  `1E2C60150F03A456BFEE66E5C513D2AF9B366A5D`, which Publish Signed Debian
+  Repository pins by fingerprint and refuses to sign without.
+- Each job that names an Environment first checks that the secret it uses from
+  there isn't empty, which is how a missing secret or a refused Environment
+  shows up.
 - The release automation publishes a source archive, Debian package, Debian
   source package files, `sha256sums.txt`, a signed stable APT repository on
-  GitHub Pages, and an updated Homebrew formula to the shared netspeedy tap,
-  `netspeedy/homebrew-tap`.
+  GitHub Pages, and an updated Homebrew formula in the tap, `soakes/homebrew-tap`.
 - Keep APT keyring filenames under the `zquota-archive-keyring.*` pattern.
 - The Homebrew formula is written by `.github/workflows/publish-homebrew-formula.yml`,
   which fills in the release tarball's URL and SHA256 and pushes it to
-  `Formula/zquota.rb` in `netspeedy/homebrew-tap`. Change the formula there; the
+  `Formula/zquota.rb` in `soakes/homebrew-tap`. Change the formula there; the
   tap's copy is overwritten on each stable release.
 - The site and the signed APT repository share the Pages root, so every deploy
   publishes both. Publish Signed Debian Repository deploys on a stable tag and
@@ -310,10 +301,11 @@ windows.
 
 ## GitHub Actions & Public Repo Security
 
-- Workflows that commit or tag do so as `netspeedybot`
-  (`45371234+netspeedybot@users.noreply.github.com`), never as
-  `github-actions[bot]`. `automated-only.sh` trusts that email, so nobody
-  commits or opens pull requests as netspeedybot by hand.
+- Workflows that commit or tag do so as `soakes-automation[bot]`
+  (`372383869+soakes-automation[bot]@users.noreply.github.com`), never as
+  `github-actions[bot]`; a commit made through GitHub's API with the App's
+  token carries that author by itself. `automated-only.sh` trusts that email,
+  so nobody mints the App's token outside these workflows.
 - Treat this as a public repository. Workflow changes are security-sensitive.
 - Keep workflow permissions least-privilege.
 - Pull request workflows should validate code, not publish artifacts.
@@ -341,18 +333,20 @@ windows.
   or a run that fails) goes in the issue "The merge
   sweep needs attention", which the run's last step opens or adds to
   (`scripts/automated-pr-issue.sh`) and which closes itself once every pull
-  request it names has merged, been closed or gone through a run cleanly.
+  request it names has merged, been closed or gone through a run cleanly. The
+  merge and refresh jobs run in the `release` Environment, since that's where
+  the App's key is, and approve, merge and refresh with the App's token.
 - The sweep's weekly run (Sundays at 02:00 UTC) and manual dispatches also
   bring Dependabot pull requests that have fallen behind `main` up to date,
   after the merges are done. `scripts/refresh-stale.sh` finds them and
   `scripts/refresh-from-main.sh` merges `main` into each through GitHub's merge
-  API with `AUTOMATION_AUTOMERGE_TOKEN`, so Build and Validate runs on it again
+  API with the App's token, so Build and Validate runs on it again
   and the sweep that follows can merge it. Dependabot rebases by itself only
   when an update conflicts, so a pull request that failed against an older
-  `main` would otherwise stay red. GitHub signs the merge as netspeedybot's,
-  which the per-commit check accepts, and `[dependabot skip]` in its message
-  keeps Dependabot managing the branch. Both scripts are byte-identical to
-  cctx's and access's copies.
+  `main` would otherwise stay red. GitHub signs the merge as
+  soakes-automation[bot]'s, which the per-commit check accepts, and
+  `[dependabot skip]` in its message keeps Dependabot managing the branch. Both
+  scripts are byte-identical to soakes/drydock's copies.
 - Never broaden auto-approval to general contributor pull requests.
 - Release and publish tags must point to commits already contained in `main`;
   keep that verification in place.
