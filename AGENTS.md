@@ -189,7 +189,7 @@ windows.
 - Once the candidate's assets are published, the same run asks
   `scripts/automated-only.sh` whether every release-bearing commit since the
   last stable tag came from Dependabot, Renovate, `github-actions[bot]` or
-  `soakes-automation[bot]`. A commit counts only when GitHub signed it as well as named it:
+  `soakes[bot]`. A commit counts only when GitHub signed it as well as named it:
   the author email is one the script lists, GitHub's commits API reports the
   commit verified, and GitHub's `web-flow` committed it, as on a squash merge.
   Anyone who can push can type a bot's email into a commit, so the email alone
@@ -210,7 +210,7 @@ windows.
   off in the repository settings, because both keep each commit's own author,
   which would let a commit naming Dependabot reach `main`.
 - The metadata commits and the release tags are made with a token from the
-  soakes-automation GitHub App (client ID `Iv23liVA7zbAFiS2iLc2`), which each
+  soakes GitHub App (client ID `Iv23liVA7zbAFiS2iLc2`), which each
   job mints with `actions/create-github-app-token` from the App's private key,
   `SOAKES_AUTOMATION_PRIVATE_KEY`, just before it needs one. A commit or tag
   made with `GITHUB_TOKEN` doesn't start the workflows that follow, so metadata
@@ -304,8 +304,8 @@ windows.
 
 ## GitHub Actions & Public Repo Security
 
-- Workflows that commit or tag do so as `soakes-automation[bot]`
-  (`372383869+soakes-automation[bot]@users.noreply.github.com`), never as
+- Workflows that commit or tag do so as `soakes[bot]`
+  (`372383869+soakes[bot]@users.noreply.github.com`), never as
   `github-actions[bot]`; a commit made through GitHub's API with the App's
   token carries that author by itself. `automated-only.sh` trusts that email,
   so nobody mints the App's token outside these workflows.
@@ -347,7 +347,7 @@ windows.
   and the sweep that follows can merge it. Dependabot rebases by itself only
   when an update conflicts, so a pull request that failed against an older
   `main` would otherwise stay red. GitHub signs the merge as
-  soakes-automation[bot]'s, which the per-commit check accepts, and
+  soakes[bot]'s, which the per-commit check accepts, and
   `[dependabot skip]` in its message keeps Dependabot managing the branch. Both
   scripts are byte-identical to soakes/drydock's copies.
 - Never broaden auto-approval to general contributor pull requests.
