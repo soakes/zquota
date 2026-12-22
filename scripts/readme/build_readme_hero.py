@@ -5,8 +5,8 @@
 # ///
 """Build the animated README hero, assets/zquota-readme-hero.svg.
 
-The banner follows the soakes/cv README hero, like the netspeedy/s3ctl one: the zquota mark, a
-two-line headline, a short body and a meta row on the left, and a generated scene on the right.
+The banner follows the soakes/cv README hero: the zquota mark, a two-line headline, a short
+body and a meta row on the left, and a generated scene on the right.
 The scene is a quota dial. The usage bar from zquota's pretty output is bent into a ring of
 blocks, sixty percent lit, with the 80% threshold marked in red. Round it runs the five-hour
 window, with a dot travelling to the amber reset marker at the top, where the window rolls over.
@@ -50,8 +50,8 @@ OUTPUT = ROOT / "assets" / "zquota-readme-hero.svg"
 USER_AGENT = "netspeedy-readme-hero"
 
 # zquota's teal, amber and red, from its first landing page, lifted for a dark banner, with the
-# same inks as the s3ctl hero so the netspeedy banners read as one family. The docs site's
-# palette (website/src/styles/theme.css) is taken from these.
+# same inks as the soakes/cv hero. The docs site's palette (website/src/styles/theme.css) is
+# taken from these.
 BG = "#060B13"
 INK = "#F1F5FA"
 INK_2 = "#B5C0CD"
@@ -386,7 +386,7 @@ def lockup() -> list[str]:
         f'  <text class="sans" x="94" y="52.5" font-size="15" font-weight="600" fill="{INK}">'
         "zquota</text>",
         f'  <text class="sans" x="94" y="69.5" font-size="12" fill="{INK_3}">'
-        "netspeedy · Z.ai quota CLI</text>",
+        "soakes · Z.ai quota CLI</text>",
     ]
 
 
@@ -832,7 +832,7 @@ def build_social_svg(hero: str, width: int, height: int) -> str:
             "fill": "#808D9E",
         },
     )
-    footer.text = f"github.com/netspeedy/{REPO}"
+    footer.text = f"github.com/soakes/{REPO}"
     return ET.tostring(card, encoding="unicode") + "\n"
 
 

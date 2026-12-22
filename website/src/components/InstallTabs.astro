@@ -2,7 +2,7 @@
 import { Code, TabItem, Tabs } from "@astrojs/starlight/components";
 import { links, release } from "../lib/site";
 
-const brew = "brew install netspeedy/tap/zquota";
+const brew = "brew install soakes/tap/zquota";
 const apt = `sudo install -d -m 0755 /etc/apt/keyrings
 curl -fsSL ${links.aptKey} \\
   | sudo tee /etc/apt/keyrings/zquota-archive-keyring.gpg >/dev/null
@@ -27,7 +27,7 @@ chmod +x ~/.local/bin/zquota`;
     <Code lang="bash" code={brew} />
     <p class="ns-note">
       macOS and Linux. Recent Homebrew won't install from a third-party tap until you trust it. If the
-      install is refused, run <code>brew trust netspeedy/tap</code> once and try again.
+      install is refused, run <code>brew trust soakes/tap</code> once and try again.
     </p>
   </TabItem>
   <TabItem label="Debian / Ubuntu">
