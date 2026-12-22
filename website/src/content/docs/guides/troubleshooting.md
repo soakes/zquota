@@ -116,4 +116,4 @@ boxes, your terminal font doesn't have them; pick another font or use `--json`. 
 
 zquota turns the failures it expects into `ERROR:` lines, so a Python traceback means something it
 didn't expect. Run it again, and if the same traceback keeps coming back,
-[open an issue](https://github.com/netspeedy/zquota/issues) with it.
+[open an issue](https://github.com/soakes/zquota/issues) with it.

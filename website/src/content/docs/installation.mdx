@@ -18,7 +18,7 @@ installing it needs Python 3.12 or newer. Each stable release publishes:
   package files beside it
 - `sha256sums.txt`, covering the files above
 - a signed APT repository on this site, and an update to the zquota formula in the
-  [netspeedy Homebrew tap](https://github.com/netspeedy/homebrew-tap)
+  [Homebrew tap](https://github.com/soakes/homebrew-tap)
 
 Release candidates use tags like `v1.2.3-rc.1` and get a GitHub release of their own, but the APT
 repository and the Homebrew tap only ever carry stable releases.
@@ -28,11 +28,11 @@ repository and the Homebrew tap only ever carry stable releases.
 On macOS or Linux with Homebrew:
 
 ```bash
-brew install netspeedy/tap/zquota
+brew install soakes/tap/zquota
 ```
 
 Recent Homebrew won't install from a third-party tap until you trust it. If the install is
-refused, run `brew trust netspeedy/tap` once and try again. The formula installs the script as `zquota`
+refused, run `brew trust soakes/tap` once and try again. The formula installs the script as `zquota`
 and runs it with Homebrew's own Python, so it doesn't matter which `python3` is first on your path.
 
 ## Signed APT repository
@@ -68,17 +68,6 @@ at `/usr/bin/zquota` and the man page at `zquota(1)`, so `man zquota` works.
 
 The repository lives at the root of this site, beside the docs. It has a `deb-src` index too, so
 `apt source zquota` fetches the Debian source package.
-
-### The new signing key
-
-The repository has a new signing key, `221B 6A1C BFED BA77 2964 2447 FAFE 8883 296F 2D29`. Until
-31 March 2027 it's also signed with the old key, `DDD9 21F2 DC58 4A5B D421 8FD9 6946 EE31 E131 3662`,
-so a machine set up with the old keyring keeps updating. After that date `apt update` fails on any
-machine that still has only the old key. If you added the repository before the key changed,
-download the keyring again before then:
-
-<Code lang="bash" code={`curl -fsSL ${links.aptKey} \\
-  | sudo tee /etc/apt/keyrings/zquota-archive-keyring.gpg >/dev/null`} />
 
 ### A single Debian package
 
@@ -123,7 +112,7 @@ To run the code on `main` or work on it, clone the repository and install it int
 environment:
 
 ```bash
-git clone https://github.com/netspeedy/zquota.git
+git clone https://github.com/soakes/zquota.git
 cd zquota
 python3 -m venv .venv
 . .venv/bin/activate

@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/netspeedy/zquota/actions/workflows/build-and-validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/netspeedy/zquota/build-and-validate.yml?branch=main&style=flat-square&label=validate" alt="Validate"></a>
-  <a href="https://github.com/netspeedy/zquota/releases"><img src="https://img.shields.io/github/v/release/netspeedy/zquota?sort=semver&style=flat-square" alt="Release"></a>
-  <a href="https://github.com/netspeedy/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-tap-FBB040?style=flat-square&logo=homebrew&logoColor=black" alt="Homebrew tap"></a>
-  <a href="https://netspeedy.github.io/zquota/installation/#signed-apt-repository"><img src="https://img.shields.io/badge/APT-signed%20repository-00897B?style=flat-square" alt="APT Repository"></a>
+  <a href="https://github.com/soakes/zquota/actions/workflows/build-and-validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/soakes/zquota/build-and-validate.yml?branch=main&style=flat-square&label=validate" alt="Validate"></a>
+  <a href="https://github.com/soakes/zquota/releases"><img src="https://img.shields.io/github/v/release/soakes/zquota?sort=semver&style=flat-square" alt="Release"></a>
+  <a href="https://github.com/soakes/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-tap-FBB040?style=flat-square&logo=homebrew&logoColor=black" alt="Homebrew tap"></a>
+  <a href="https://soakes.github.io/zquota/installation/#signed-apt-repository"><img src="https://img.shields.io/badge/APT-signed%20repository-00897B?style=flat-square" alt="APT Repository"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.12%2B-3776AB.svg?style=flat-square&logo=python&logoColor=white" alt="Python"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2EA043.svg?style=flat-square" alt="License"></a>
   <a href="zquota.py"><img src="https://img.shields.io/badge/runtime%20deps-zero-10B981.svg?style=flat-square" alt="Stdlib Only"></a>
@@ -26,28 +26,28 @@ keeps the view live, and `--threshold` exits with code 2 when a window crosses t
 line you set, so cron can tell quota pressure apart from a bad key or a network
 failure.
 
-**Quick links:** [Install](#install) · [Try it](#try-it) · [Docs](https://netspeedy.github.io/zquota/) · [Quota windows](https://netspeedy.github.io/zquota/windows/) · [CLI reference](https://netspeedy.github.io/zquota/reference/cli/) · [Releases](https://github.com/netspeedy/zquota/releases)
+**Quick links:** [Install](#install) · [Try it](#try-it) · [Docs](https://soakes.github.io/zquota/) · [Quota windows](https://soakes.github.io/zquota/windows/) · [CLI reference](https://soakes.github.io/zquota/reference/cli/) · [Releases](https://github.com/soakes/zquota/releases)
 
 ## Install
 
 zquota needs Python 3.12 or newer. On macOS or Linux, Homebrew is the easiest route:
 
 ```bash
-brew install netspeedy/tap/zquota
+brew install soakes/tap/zquota
 ```
 
-> Recent Homebrew won't install from a third-party tap until you trust it. If the install is refused, run `brew trust netspeedy/tap` once and try again.
+> Recent Homebrew won't install from a third-party tap until you trust it. If the install is refused, run `brew trust soakes/tap` once and try again.
 
 On Debian and Ubuntu, use the signed APT repository:
 
 ```bash
 sudo install -d -m 0755 /etc/apt/keyrings
-curl -fsSL https://netspeedy.github.io/zquota/zquota-archive-keyring.gpg \
+curl -fsSL https://soakes.github.io/zquota/zquota-archive-keyring.gpg \
   | sudo tee /etc/apt/keyrings/zquota-archive-keyring.gpg >/dev/null
 
 sudo tee /etc/apt/sources.list.d/zquota.sources >/dev/null <<'EOF'
 Types: deb deb-src
-URIs: https://netspeedy.github.io/zquota/
+URIs: https://soakes.github.io/zquota/
 Suites: stable
 Components: main
 Signed-By: /etc/apt/keyrings/zquota-archive-keyring.gpg
@@ -57,14 +57,10 @@ sudo apt update
 sudo apt install zquota
 ```
 
-The repository has a new signing key. Until 31 March 2027 it's also signed with the
-old one, so if you added it before the change, run the first two commands again
-before then to fetch the new keyring.
-
 pip can install it straight from the repository:
 
 ```bash
-python3 -m pip install git+https://github.com/netspeedy/zquota.git
+python3 -m pip install git+https://github.com/soakes/zquota.git
 ```
 
 Or skip installing altogether. zquota is one file, so you can download it, make it
@@ -72,7 +68,7 @@ executable and put it somewhere on your `PATH`:
 
 ```bash
 mkdir -p ~/.local/bin
-curl -fsSL https://raw.githubusercontent.com/netspeedy/zquota/main/zquota.py -o ~/.local/bin/zquota
+curl -fsSL https://raw.githubusercontent.com/soakes/zquota/main/zquota.py -o ~/.local/bin/zquota
 chmod +x ~/.local/bin/zquota
 ```
 
@@ -115,12 +111,12 @@ zquota --watch 30                # live, refresh every 30s
 zquota --threshold 80            # exit 2 if any quota is at/above 80%
 ```
 
-The [docs](https://netspeedy.github.io/zquota/) cover
-[configuration](https://netspeedy.github.io/zquota/guides/configuration/), timezones and
-[reset times](https://netspeedy.github.io/zquota/windows/reset-times/), the
-[JSON fields](https://netspeedy.github.io/zquota/reference/json-output/), a
-[cron example](https://netspeedy.github.io/zquota/guides/scripting/) and
-[troubleshooting](https://netspeedy.github.io/zquota/guides/troubleshooting/).
+The [docs](https://soakes.github.io/zquota/) cover
+[configuration](https://soakes.github.io/zquota/guides/configuration/), timezones and
+[reset times](https://soakes.github.io/zquota/windows/reset-times/), the
+[JSON fields](https://soakes.github.io/zquota/reference/json-output/), a
+[cron example](https://soakes.github.io/zquota/guides/scripting/) and
+[troubleshooting](https://soakes.github.io/zquota/guides/troubleshooting/).
 
 ## Configuration
 
@@ -199,7 +195,7 @@ make version-check
 ```
 
 `make fmt` formats with black and `make build` builds the Python package. The
-[docs site](https://netspeedy.github.io/zquota/) is built with Astro and Starlight
+[docs site](https://soakes.github.io/zquota/) is built with Astro and Starlight
 from `website/`, and its [README](website/README.md) covers the `make website-*`
 targets. If you add, rename or remove a flag, update the CLI reference page in the
 same change: `tests/test_docs.py` fails until the page matches.

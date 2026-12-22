@@ -13,20 +13,20 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 
 export const links = {
-  org: "https://github.com/netspeedy",
-  repo: "https://github.com/netspeedy/zquota",
-  releases: "https://github.com/netspeedy/zquota/releases",
-  issues: "https://github.com/netspeedy/zquota/issues",
-  homebrew: "https://github.com/netspeedy/homebrew-tap",
-  source: "https://github.com/netspeedy/zquota/blob/main/zquota.py",
-  siteUrl: "https://netspeedy.github.io/zquota/",
+  org: "https://github.com/soakes",
+  repo: "https://github.com/soakes/zquota",
+  releases: "https://github.com/soakes/zquota/releases",
+  issues: "https://github.com/soakes/zquota/issues",
+  homebrew: "https://github.com/soakes/homebrew-tap",
+  source: "https://github.com/soakes/zquota/blob/main/zquota.py",
+  siteUrl: "https://soakes.github.io/zquota/",
   // The APT repository shares the Pages root with the site, so these are absolute: they're
   // published beside the build, not in it, and website-check only follows links into the build.
-  aptUrl: "https://netspeedy.github.io/zquota/",
-  aptKey: "https://netspeedy.github.io/zquota/zquota-archive-keyring.gpg",
-  aptKeyFingerprint: "https://netspeedy.github.io/zquota/zquota-archive-keyring.fingerprint.txt",
+  aptUrl: "https://soakes.github.io/zquota/",
+  aptKey: "https://soakes.github.io/zquota/zquota-archive-keyring.gpg",
+  aptKeyFingerprint: "https://soakes.github.io/zquota/zquota-archive-keyring.fingerprint.txt",
   // The script itself at a tag, for installing the single file without a package manager.
-  raw: "https://raw.githubusercontent.com/netspeedy/zquota",
+  raw: "https://raw.githubusercontent.com/soakes/zquota",
 };
 
 export interface Release {
@@ -145,8 +145,8 @@ export const docs = resolveDocs();
 
 // ------------------------------------------------------------------ this project's copy
 //
-// What the shared components say about this project. The components themselves are the same in
-// every netspeedy site, so a project's name, description and footer links live here.
+// What the components say about this project. The components themselves don't name it, so its
+// name, description and footer links live here.
 
 export const product = {
   name: "zquota",
