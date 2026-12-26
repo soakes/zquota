@@ -1,0 +1,17 @@
+{
+  "site_url": "https://soakes.github.io/zquota/",
+  "latest_release": {
+    "tag_name": "v0.1.5",
+    "html_url": "https://github.com/soakes/zquota/releases/tag/v0.1.5"
+  },
+  "release_commit": "c812467a655b21447e5a8d0ee8352c0136b2852a",
+  "docs_versions": [],
+  "apt_repository": {
+    "available": true,
+    "url": "https://soakes.github.io/zquota/",
+    "suite": "stable",
+    "component": "main",
+    "key_url": "https://soakes.github.io/zquota/zquota-archive-keyring.gpg",
+    "fingerprint": "1E2C 6015 0F03 A456 BFEE 66E5 C513 D2AF 9B36 6A5D"
+  }
+}

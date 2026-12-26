@@ -1,0 +1,29 @@
+Format: 3.0 (quilt)
+Package: zquota
+Binary: zquota
+Architecture: all
+Version: 0.1.5-1
+Priority: optional
+Section: unknown
+Maintainer: Simon Oakes <813389+soakes@users.noreply.github.com>
+Homepage: https://soakes.github.io/zquota/
+Standards-Version: 4.6.2
+Vcs-Browser: https://github.com/soakes/zquota
+Vcs-Git: https://github.com/soakes/zquota.git
+Build-Depends: debhelper-compat (= 13), python3:any (>= 3.12)
+Package-List:
+ zquota deb utils optional arch=all
+Directory: pool/main/z/zquota
+Checksums-Sha1:
+ d3174cc78637a6b50089f6c04591841c8e4e8a21 948 zquota_0.1.5-1.dsc
+ d1539ad1bc3a9eee890cd62b31d91e6038ff7b4f 1236710 zquota_0.1.5.orig.tar.gz
+ f0019279b7108cba7e07e7605e1093016ad0b80e 5920 zquota_0.1.5-1.debian.tar.xz
+Checksums-Sha256:
+ 874dfad0202cab0076976b7c9a80f39081b33992bd6bce5eef2816cfe833df38 948 zquota_0.1.5-1.dsc
+ c42be20add9bfee76815772a03d24db2ef3d9c864c6295fd6725fd28bd7507c8 1236710 zquota_0.1.5.orig.tar.gz
+ ac7f13d7c83149899baf76897c65e061f1a2441579f48d383b96fd95ffb7cf8e 5920 zquota_0.1.5-1.debian.tar.xz
+Files:
+ 250be2f834c789c364eb13717f708134 948 zquota_0.1.5-1.dsc
+ 2b61088ca21bf98c1568583ba92bc2bb 1236710 zquota_0.1.5.orig.tar.gz
+ a5a3646cb68b6fd35d88b66e32efe185 5920 zquota_0.1.5-1.debian.tar.xz
+
