@@ -1,0 +1,20 @@
+Package: zquota
+Version: 0.1.5-1
+Architecture: all
+Maintainer: Simon Oakes <813389+soakes@users.noreply.github.com>
+Installed-Size: 43
+Depends: python3:any (>= 3.12)
+Filename: pool/main/z/zquota/zquota_0.1.5-1_all.deb
+Size: 17480
+MD5sum: 59a615aac85f13249afe48178a027005
+SHA1: abcc0d9cdefda65885e8b61d9afd1787b1616a15
+SHA256: 966cf3d376b6aabd4e2d6baa4dc848079305a9a8868807655ee6e93af8656bcc
+Section: utils
+Priority: optional
+Homepage: https://soakes.github.io/zquota/
+Description: Z.ai quota usage and reset-time CLI
+ zquota queries the Z.ai quota endpoint and renders current usage, remaining
+ capacity, and exact reset windows in readable terminal and machine-readable
+ formats. It is useful when the upstream usage charts do not show enough detail
+ about rolling quota resets.
+
